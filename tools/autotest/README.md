@@ -22,7 +22,7 @@ Scenario keys:
 | key | meaning |
 |---|---|
 | `map` | a name from the first page of the map list, or an index (0–14 stock maps, 15+ converted maps) |
-| `rows` | the row to pick in each list after the map; default `[0, 0, 1]` = Conquest, first era, Planet Only (only if that list exists) |
+| `rows` | the row to pick in each list after the map; default `[0, 0, 0]` = the first row of each (Down on a one-row list would focus MATCH SETTINGS) |
 | `faction` | `left`, `auto` or `right` |
 | `cls` | `soldier`, `heavy`, `sniper`, `support` or `specialist` |
 

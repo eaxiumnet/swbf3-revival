@@ -80,3 +80,26 @@ A catalogue of the recomp's `log.txt` line families, collected from four play se
 | `patch_id` | the parenthesised id right after it (`cv1`, `xr4`, `pco1` …), empty for untagged lines |
 | `lines` | how many lines of that family the four logs contain |
 | `first_line` | the first such line, cut to 300 characters: it usually says what the patch does and how to turn it off |
+
+## maps/
+
+### `converted_map_survey.tsv`
+How the bots behave on each converted SWBF1/SWBF2 map (Instant Action indices 15–43). This table comes from `tools/autotest/survey.py`, not from `make_dumps.py`.
+
+Each map got one unattended match on the 01/12 build (with patch_order_fix, bolt_range and prompt_fixes): 64 players, first row of every menu list, about 75 s after spawning as a soldier. The bot numbers come from the port's `ai_record.csv`; the fps numbers come from the `[gpu]` log lines. Rows are sorted from worst to best bot movement.
+
+| column | meaning |
+|---|---|
+| `index` | the row in Instant Action's map list (0–14 are the stock maps) |
+| `level` | the converted map's id (from the minimap texture name) |
+| `bots_moving_pct` | share of bot-seconds in which the bot moved more than 0.5 m. The native Hoth baseline is 63.6 |
+| `bots_firing_pct` | share of the bot-seconds with a seen target within 60 m in which the bot was firing. Hoth: 73.6 |
+| `seen_target_bot_seconds`, `bot_seconds` | sample sizes |
+| `fps_min`, `fps_median` | frames per second during the match, on an RX 7900 XTX |
+| `audio_fullscale_samples` | samples at full scale (clipping) during the match, at `volume = 0.8` |
+| `verdict` | `hang`: the game thread is stuck; the port's freeze reporter points at the AI group code. `bots frozen`: under 20 % moving. `weak`: under 45 %. `ok`: otherwise |
+
+Upstream reports to make:
+- bf2_pol1 hangs.
+- On bf1_rhn2 and bf1_kam1 the bots don't move; on bf1_rhn1 and bf1_bes1 they move little.
+- These five are the maps whose navigation data the converter needs to fix.

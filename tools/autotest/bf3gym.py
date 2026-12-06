@@ -153,11 +153,16 @@ class BF3Env:
         idx = sc['map'] if isinstance(sc['map'], int) else MAP_ROWS.index(sc['map'])
         for _ in range(idx):                                      # map list: 15 stock maps, then the converted ones
             drive('key 0x28'); time.sleep(0.25)
-        drive('key 0x0D'); time.sleep(2.5)
         start = len(self.log())
+        # click the highlighted row: an Enter on a map with no sub-lists adds it AND opens Match Settings
+        self.click(249, 263 + 41 * min(idx, 8))                   # after scrolling, the highlight sits on the 9th row
         # the lists after the map (game type, era, size) differ per map: Down x row, Enter, until the game logs the add
-        rows = sc.get('rows', [0, 0, 1])                          # default: Conquest, first era, PLANET ONLY if asked
+        rows = sc.get('rows', [0, 0, 0])                          # first row of each list; a 1-row list + Down lands on MATCH SETTINGS
         for k in range(5):
+            try:
+                self.wait_log(r'^\[ia\] map added', 3, start); break   # added already (or by the last Enter)
+            except TimeoutError:
+                pass
             for _ in range(rows[k] if k < len(rows) else 0):
                 drive('key 0x28'); time.sleep(0.25)
             drive('key 0x0D')
