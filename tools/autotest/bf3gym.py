@@ -41,6 +41,20 @@ def game_pids():
     return [int(r[1]) for r in csv.reader(out.splitlines()) if len(r) > 1 and r[1].isdigit()]
 
 
+def apply_settings(ini, overrides):
+    """Set keys in settings.ini in place (uncommenting '; key = x' lines); unknown keys go under [graphics]."""
+    lines, done = ini.read_text(encoding='utf-8').splitlines(), set()
+    for i, ln in enumerate(lines):
+        m = re.match(r'^\s*;?\s*([A-Za-z0-9_]+)\s*=', ln)
+        if m and m.group(1) in overrides and m.group(1) not in done:
+            lines[i] = f'{m.group(1)} = {overrides[m.group(1)]}'; done.add(m.group(1))
+    rest = [f'{k} = {v}' for k, v in overrides.items() if k not in done]
+    if rest:
+        at = next((i + 1 for i, ln in enumerate(lines) if ln.strip().lower() == '[graphics]'), len(lines))
+        lines[at:at] = rest
+    ini.write_text('\n'.join(lines) + '\n', encoding='utf-8')
+
+
 def ai_metrics(path, since_t=0.0):
     """Bots moving (>0.5 m/s) and, with a seen target within 60 m, firing; from the port's ai_record.csv (version 5)."""
     if not Path(path).exists():
@@ -128,6 +142,11 @@ class BF3Env:
         self.run_dir = self.out / (time.strftime('%Y%m%d_%H%M%S_') + (sc.get('name') or str(sc['map']).replace(' ', '_').lower()))
         self.run_dir.mkdir(parents=True, exist_ok=True)
         (self.run_dir / 'scenario.json').write_text(json.dumps(sc, indent=1))
+        self.ini_backup = None
+        if sc.get('settings'):
+            ini = self.game / 'settings.ini'
+            self.ini_backup = ini.read_bytes()
+            apply_settings(ini, sc['settings'])
         before = set(game_pids())
         old = self.game / 'log.txt'
         if old.exists():
@@ -199,9 +218,13 @@ class BF3Env:
 
     def close(self, keep_running=False):
         obs = self.observe()
+        if self.pid in game_pids():
+            obs['screenshot'] = self.shot()
         rd = self.run_dir
         if rd is None:
             return obs
+        if obs.get('screenshot'):
+            shutil.copy2(obs['screenshot'], rd / 'final.png')
         for n in ('log.txt', 'ai_record.csv', 'settings.ini'):
             if (self.game / n).exists():
                 shutil.copy2(self.game / n, rd / n)
@@ -215,10 +238,18 @@ class BF3Env:
             except Exception: pass
         if not keep_running and self.pid in game_pids():
             subprocess.run(['taskkill', '/PID', str(self.pid), '/F'], capture_output=True)
+        if getattr(self, 'ini_backup', None):
+            time.sleep(1)
+            (self.game / 'settings.ini').write_bytes(self.ini_backup)  # settings overrides last one run only
         return obs
 
 
 def _selftest():
+    import tempfile
+    t = Path(tempfile.mkdtemp()) / 's.ini'
+    t.write_text('[graphics]\n; draw_distance = 2\nvsync = 0\n')
+    apply_settings(t, {'draw_distance': 4, 'detail_draw_distance': 3})
+    assert t.read_text().splitlines() == ['[graphics]', 'detail_draw_distance = 3', 'draw_distance = 4', 'vsync = 0'], t.read_text()
     m = log_metrics(["[gpu] per second: 200 frames; the game thread's CPU time 900 ms; x",
                      "[gpu] per second: 100 frames; the game thread's CPU time 950 ms; x",
                      "[sound] (aw1) ... level -12 dBFS, peak 0.0 dBFS, 101 samples at full scale, 1 clicks"])
