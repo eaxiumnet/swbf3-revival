@@ -49,3 +49,10 @@ Conversion keeps the Wii class and header fields (flags/bpp/f5 copied). CMPR: 36
 ## Install / uninstall
 Install: copy the contents of `SWBF3_work\hd_ui\Addon` into `C:\Games\SWBF3_0112\Addon` (merge; paths are `assets\bf\tex_wi_v2\misctex\...`). None of the files overlap the 29 minimap wits already in Addon.
 Uninstall: delete those files again, or restore a backup of the Addon folder (the output tree lists exactly what was added; `find SWBF3_work\hd_ui -type f`).
+
+## Install result (2026-12-06)
+Installed 269 of the 274 into the 01/12 Addon; the list is in SWBF3_analysis/hd_ui_installed_files.txt.
+
+The 5 outputs over 1 MB are not installed: `frontend/bf_logo_alpha` (1280x720 RGBA8, 3.6 MB), `frontend/title_screen_widescreen`, `gui/spawnmenu/maps/map_coruscant_bg`, `hud/cruiser_interior_map` and `hud/sniper_reticule`. With them installed, the title screen drew no logo. Probably a texture-size or memory limit in the game; the next step is a 2x-capped conversion.
+
+Screenshots of the title, menus and the Hoth HUD are fine with the other 269.
