@@ -61,3 +61,17 @@ To do:
 3. Do the DXVK test on Windows (Steam Deck stand-in).
 4. Apply the top data-side map-detail changes from research/map_detail.md, A/B them with autotest screenshots and fps.
 5. Plan the mouse-icon sheet using swbf3-wii's icon-table notes.
+
+## 4. Upscalers and graphics APIs
+The renderer is inside the closed EXE: Direct3D 11, plus `renderer = opengl`. What we can add from outside it:
+
+| tech | needs | can we add it? |
+|---|---|---|
+| OpenGL | – | already there: `renderer = opengl` |
+| Vulkan | – | yes, via DXVK (drop-in `d3d11.dll`/`dxgi.dll` that turns D3D11 into Vulkan). The Steam Deck uses it anyway |
+| DX12 | a renderer rewrite | not as a drop-in; native DX12 means upstream work in the EXE. It gives little here: GPU time is ~1.5 ms/frame, so there is no draw-call bottleneck |
+| FSR 1, NVIDIA NIS, AMD RSR, Lossless Scaling (spatial upscalers) | only the finished image | yes, without game changes: ReShade's FSR1/CAS shaders, NVIDIA NIS or AMD RSR in the driver (RSR wants exclusive fullscreen, but the port is borderless), Lossless Scaling, or gamescope's FSR1 on the Steam Deck |
+| FSR 2/3, DLSS 2/3/4, XeSS, TAA-based upscalers (temporal) | depth, **motion vectors** and camera jitter from the renderer | no, not from outside: the renderer makes no motion vectors. Wrappers such as OptiScaler only swap one temporal upscaler for another in games that already ship one. This has to be requested upstream (KadeFett) |
+| Frame generation (AFMF, Lossless Scaling, FSR 3 FG via mods) | the finished image (driver/LS); motion vectors (FSR3) | AFMF and Lossless Scaling, yes; FSR 3 frame generation, no (same reason as above) |
+
+Where it helps: upscalers save GPU time. Here they matter only for weak GPUs (Steam Deck, handhelds, integrated graphics), where `render_scale` 1–2 plus FSR1 (gamescope or ReShade) is the setup to test. On desktop GPUs, use `render_scale` up for supersampling instead.
