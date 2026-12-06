@@ -4,6 +4,7 @@
   bs_strings.py dump  FILE.bs [-o out.tsv]          index, hash, id, text, speaker, sound, flags
   bs_strings.py set   FILE.bs KEY "new text" -o OUT.bs   KEY = index | STR_ID | 0xHASH
   bs_strings.py build FILE.bs EDITED.tsv -o OUT.bs  apply text changes of an edited dump
+  bs_strings.py retag FILE.bs TAGS.tsv -o OUT.bs    replace [tag] with text in every string (TAGS.tsv: tag<TAB>text)
   bs_strings.py selftest DIR                        parse->build == original for every *.bs in DIR
 """
 import argparse, os, struct, sys
@@ -101,6 +102,19 @@ def apply_tsv(b, lines):
             b.set_text(i, t)
 
 
+def retag(b, pairs):
+    """Replace each '[tag]' with its text in every string; returns the number of strings changed."""
+    n = 0
+    for i in range(len(b.hashes)):
+        t = old = b.text(i)
+        for tag, txt in pairs:
+            t = t.replace(f"[{tag}]", txt)
+        if t != old:
+            b.set_text(i, t)
+            n += 1
+    return n
+
+
 def selftest(d):
     for fn in sorted(os.listdir(d)):
         if not fn.endswith(".bs") or fn.startswith("keystrings"):
@@ -116,12 +130,13 @@ def selftest(d):
     b.set_text(i, "Hold [vehicleBail] to Bail")
     b2 = Bs(b.build())
     assert b2.text(i) == "Hold [vehicleBail] to Bail" and b2.text(i + 1) == b.text(i + 1)
+    assert retag(b2, [("vehicleBail", "'Space'")]) >= 1 and Bs(b2.build()).text(i) == "Hold 'Space' to Bail"
     print("selftest passed")
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["dump", "set", "build", "selftest"])
+    ap.add_argument("cmd", choices=["dump", "set", "build", "retag", "selftest"])
     ap.add_argument("file")
     ap.add_argument("arg", nargs="*")
     ap.add_argument("-o")
@@ -135,6 +150,10 @@ def main():
         return
     if a.cmd == "set":
         b.set_text(b.find(a.arg[0]), a.arg[1])
+    elif a.cmd == "retag":
+        pairs = [ln.rstrip("\r\n").split("\t")[:2] for ln in open(a.arg[0], encoding="utf-8")
+                 if ln.strip() and not ln.startswith("#")]
+        print(f"{os.path.basename(a.file)}: {retag(b, pairs)} string(s) retagged")
     else:
         apply_tsv(b, open(a.arg[0], encoding="utf-8", newline="").read().split("\n"))
     assert a.o and os.path.abspath(a.o) != os.path.abspath(a.file), "-o OUT required (never overwrite input)"

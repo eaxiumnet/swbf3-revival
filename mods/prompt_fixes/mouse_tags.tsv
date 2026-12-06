@@ -1,0 +1,10 @@
+# tag	text: actions the PC port binds to a mouse source, which its prompt code leaves blank
+weaponFire	'Left Click'
+fixedGunFire	'Left Click'
+vehicleShoot	'Left Click'
+secondaryFire	'Right Click'
+vehicleShootSec	'Right Click'
+fixedGunDetonate	'Right Click'
+lookUD	'Mouse'
+vehicleCameraLR	'Mouse'
+fixedGunLookLeftRight	'Mouse'

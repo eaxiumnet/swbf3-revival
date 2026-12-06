@@ -162,9 +162,11 @@ class BF3Env:
                 drive('key 0x28'); time.sleep(0.25)
             drive('key 0x0D')
             try:
-                self.wait_log(r'^\[ia\] map added', 3, start); break
+                self.wait_log(r'^\[ia\] map added', 6, start); break  # the log can lag a few seconds
             except TimeoutError:
                 continue
+        if any('Match Settings opened' in ln for ln in self.log()[start:]):
+            drive('key 0x1B'); time.sleep(2)                      # an extra Enter opened Match Settings: back out
         start = len(self.log())
         self.click(686, 666, 1)                                   # PROCEED
         self.wait_log(r'^\[ai\] match:', 120, start)
