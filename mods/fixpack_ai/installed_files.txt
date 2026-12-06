@@ -1,0 +1,6 @@
+Addon/data/bf/constants/bf_constants.res
+Addon/data/bf/constants/bf_constants_ai.res
+Addon/data/bf/constants/constants_ai.res
+Addon/data/bf/constants/f_constants.res
+Addon/data/common/constants/constants_ai.res
+Addon/data/common/constants/f_constants.res

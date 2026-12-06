@@ -1,0 +1,11 @@
+file	key	text
+strings_global.bs	STR_SHIPPROMPT_BAILOUT	Hold [vehicleBail] to Bail
+strings_str_levelname_tatooine_training.bs	0x5891f7a1	Move the mouse to Look Up and Down
+strings_str_levelname_tatooine_training.bs	0x6b805ef0	Use the mouse to Aim a Turret
+strings_str_levelname_tatooine_training.bs	0x8817214a	When on a turret, use the Zoom Level key to Adjust your Level of Zoom
+strings_str_levelname_tatooine_training.bs	0x9f0241b3	Move the mouse to Turn
+strings_str_levelname_tatooine_training.bs	0xa49cb146	To control the roll of your ships with the mouse, turn on Advanced Flight Controls in the Controls Menu
+strings_str_levelname_tatooine_training.bs	0xa94608ea	Approach the Rancor and Press [weaponFire] to attack him with your Lightsaber
+strings_str_levelname_tatooine_training.bs	0xc3831f73	Press the Dodge Roll key with a movement direction to roll
+strings_str_levelname_tatooine_training.bs	0xced4c585	Move the mouse to Turn and Change your Pitch
+strings_str_levelname_tatooine_training.bs	0xe11ef678	Press [evasive] and Up or Down to quickly turn your Starfighter around

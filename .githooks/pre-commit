@@ -1,0 +1,2 @@
+#!/bin/sh
+exec pwsh -NoProfile -File scripts/check_tree.ps1
