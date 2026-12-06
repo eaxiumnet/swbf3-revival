@@ -1,14 +1,17 @@
 """swbf3-mcp: an MCP server that exposes the swbf3-revival tools to an AI agent (or any MCP client).
 
 Tools: symbol/address lookup (dumps/symbols), PC bindings and prompt tags (dumps/input), string tables (read, edit into
-Addon), .res -> .war compile (FrdEmbeddedResCompiler, if you have it), log search, and autotest runs (bf3gym).
-It never writes into the game's DATA folder.
+Addon), .res -> .war compile (FrdEmbeddedResCompiler, if you have it), log search, autotest runs (bf3gym), and the
+read-only recomp (swbf3-recomp) status, function lookup and run log search.
+It never writes into the game's DATA folder, and never touches the recomp repo.
 
 Run:   python swbf3_mcp.py            (stdio)
 Claude Code:  claude mcp add swbf3 -- python <repo>/tools/mcp/swbf3_mcp.py
-Env:   SWBF3_GAME (default C:\\Games\\SWBF3_0112), SWBF3_RESCOMP (folder holding FrdEmbeddedResCompiler.exe)
+Env:   SWBF3_GAME (default C:\\Games\\SWBF3_0112), SWBF3_RESCOMP (folder holding FrdEmbeddedResCompiler.exe),
+       SWBF3_RECOMP (default C:\\Users\\Support\\Downloads\\swbf3-recomp), SWBF3_RECOMP_RUN (default
+       C:\\Users\\Support\\Downloads\\SWBF3_work\\recomp)
 """
-import bisect, csv, json, os, re, subprocess, sys
+import bisect, csv, json, os, re, subprocess, sys, tempfile
 from pathlib import Path
 
 from mcp.server.fastmcp import FastMCP
@@ -19,6 +22,8 @@ sys.path.insert(0, str(ROOT / 'tools' / 'autotest'))
 import bs_strings  # noqa: E402
 
 GAME = Path(os.environ.get('SWBF3_GAME', r'C:\Games\SWBF3_0112'))
+RECOMP = Path(os.environ.get('SWBF3_RECOMP', r'C:\Users\Support\Downloads\swbf3-recomp'))
+RECOMP_RUN = Path(os.environ.get('SWBF3_RECOMP_RUN', r'C:\Users\Support\Downloads\SWBF3_work\recomp'))
 STR_REL = Path('assets/bf/strings_wi_v12/english')
 mcp = FastMCP('swbf3')
 
@@ -184,11 +189,91 @@ def run_match(scenario_json: str, seconds: float = 60) -> dict:
         return {'error': str(e)}
 
 
+def _git(repo, *args):
+    """Read-only git call (no index refresh); returns stdout lines, raises RuntimeError on failure."""
+    env = {**os.environ, 'GIT_OPTIONAL_LOCKS': '0'}
+    r = subprocess.run(['git', '-C', str(repo), *args], capture_output=True, encoding='utf-8', errors='replace',
+                       timeout=30, env=env)
+    if r.returncode:
+        raise RuntimeError((r.stderr or r.stdout).strip()[:300])
+    return r.stdout.splitlines()
+
+
+@mcp.tool()
+def recomp_status() -> dict:
+    """Status of the open recomp (SWBF3_RECOMP, read only): last 5 commits, last 10 bring-up log headings, branches."""
+    out = {'repo': str(RECOMP)}
+    try:
+        out['commits'] = _git(RECOMP, 'log', '-5', '--format=%h %ad %s', '--date=short')
+        out['branches'] = [ln.strip() for ln in _git(RECOMP, 'branch', '-a')]
+        heads = [ln for ln in (RECOMP / 'docs/bringup_log.md').read_text(encoding='utf-8', errors='replace').splitlines()
+                 if ln.startswith('#')]
+        out['bringup_headings'] = heads[-10:]
+        out['bringup_headings_total'] = len(heads)
+    except (RuntimeError, OSError, subprocess.TimeoutExpired) as e:
+        out['error'] = str(e)
+    return out
+
+
+@mcp.tool()
+def recomp_function(query: str) -> dict:
+    """Symbol for a function name or guest address (as lookup_symbol), and whether the generated C++ under
+    SWBF3_RECOMP\\build defines it. Returns the file path and line number only, never the generated code."""
+    syms = lookup_symbol(query, limit=5)
+    if not syms:
+        return {'query': query, 'symbol': None}
+    s = syms[0]
+    gaddr = int(s.get('guest_addr') or s['guest_addrs'].split(',')[0], 16)
+    # generated definitions look like: void f_80376CAC(PPCContext& c) {
+    rx = re.compile(rf'^void f_{gaddr:08X}\(', re.I)
+    build = RECOMP / 'build'
+    gen = {'build_dir': str(build), 'build_present': build.is_dir(), 'hits': []}
+    if not build.is_dir():
+        gen['note'] = 'build\\ is absent, so nothing was generated to search'
+    for f in sorted(build.rglob('*.cpp')):
+        for n, ln in enumerate(f.read_text(encoding='utf-8', errors='replace').splitlines(), 1):
+            if rx.match(ln):
+                gen['hits'].append({'file': str(f), 'line': n})
+    return {'query': query, 'symbol': s, 'generated': gen}
+
+
+def _newest_log(root):
+    files = [p for p in root.glob('run*/**/*') if p.is_file() and (p.suffix == '.log' or 'stdout' in p.name.lower())]
+    return max(files, key=lambda p: p.stat().st_mtime, default=None)
+
+
+@mcp.tool()
+def recomp_log(pattern: str, limit: int = 50) -> dict:
+    """Regex search of the newest recomp run log (*.log or stdout files under SWBF3_RECOMP_RUN\\run*\\).
+    Returns the file used and the first `limit` matching lines."""
+    p = _newest_log(RECOMP_RUN)
+    if p is None:
+        return {'file': None, 'note': f'no *.log or stdout file under {RECOMP_RUN}\\run*'}
+    return {'file': str(p), 'matches': search_log(pattern, limit, str(p))}
+
+
 def _selftest():
     r = lookup_symbol('GetRemoteInputs')
     assert r and r[0]['guest_addr'].lower().startswith('80376cac'.lower()[:6]), r
     assert lookup_symbol('0x8007b544')[0]['rva'] == '0x9db810', lookup_symbol('0x8007b544')
     assert any(x['rule'] == 'fixedGunFire' for x in input_bindings('fixedGun'))
+    # recomp: none of these need the game running
+    st = recomp_status()
+    assert 'error' not in st and st['commits'] and any('master' in b for b in st['branches']), st
+    with tempfile.TemporaryDirectory() as tmp:
+        try:
+            _git(Path(tmp) / 'no-such-repo', 'log')
+            raise AssertionError('git on a missing repo should fail')
+        except RuntimeError:
+            pass
+        assert _newest_log(Path(tmp)) is None
+    fn = recomp_function('GetRemoteInputs')
+    assert fn['symbol']['guest_addr'].lower() == '80376cac', fn
+    assert all(set(h) == {'file', 'line'} for h in fn['generated']['hits']), fn
+    assert not fn['generated']['build_present'] or fn['generated']['hits'], fn
+    assert recomp_function('no_such_symbol_xyz') == {'query': 'no_such_symbol_xyz', 'symbol': None}
+    lg = recomp_log('^$never_matches_this$')
+    assert lg.get('matches') == [] or 'note' in lg, lg
     print('selftest ok')
 
 
