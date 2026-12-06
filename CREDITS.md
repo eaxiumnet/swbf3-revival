@@ -18,6 +18,13 @@
 - [innoextract](https://constexpr.org/innoextract/): unpacking installers without running them.
 - Python, numpy, pefile; ffmpeg for captures; the universal-modder `um` CLI for window input and screenshots in `tools/autotest`.
 
+## Prior public work
+Research by others that we reuse or build on is listed, with authors, links and licences, in
+[research/prior_work.md](research/prior_work.md). Highlights: firestar300's [swbf3-wii](https://github.com/firestar300/swbf3-wii)
+(MIT; Wii patches, prompt-glyph table, memory map), Shiz0id's [Wittool](https://github.com/Shiz0id/Wittool) and
+[vmstoolchain](https://github.com/Shiz0id/vmstoolchain), Aluigi's [swbf3.bms](http://aluigi.altervista.org/bms/swbf3.bms),
+the OpenRadical / TS-ReSplit TimeSplitters tooling.
+
 ## Where the findings come from
 Research notes cite addresses in these binaries:
 - **Guest** addresses (0x80xxxxxx): the Wii r2.91120a `main.dol`. Names come from the guest symbol table embedded in the recomp EXE (29,630 entries; see `tools/re/extract_symbols.py`).
