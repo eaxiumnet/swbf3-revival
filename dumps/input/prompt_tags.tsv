@@ -1,0 +1,54 @@
+tag	uses	files	pc_binding	status
+sfx	24	global		no mapper rule anywhere (markup such as [sfx], or an unknown action)
+secondaryFire	6	global,str_levelname_tatooine_training	mouseButtonRight	mouse; prompt_fixes writes 'Right Click'
+switchSeats	6	global,str_levelname_tatooine_training	1 / 2	key rule: shown by the port
+evasive	4	global,str_levelname_tatooine_training		no PC rule (console-only action): expected blank
+vehicleExit	4	global	E / E	key rule: shown by the port
+vehicleLand	4	global,str_levelname_tatooine_training	E	key rule: shown by the port
+vehicleSteerUD	4	global,str_levelname_tatooine_training		no PC rule (console-only action): expected blank
+getLower	3	global,str_levelname_tatooine_training	X	key rule: shown by the port
+lockTarget	3	str_levelname_tatooine_training		no PC rule (console-only action): expected blank
+playerAwarenessArrow	3	str_levelname_tatooine_training		no PC rule (console-only action): expected blank
+vehicleAutoLand	3	global,str_levelname_tatooine_training	E	key rule: shown by the port
+vehicleBail	3	global,str_levelname_tatooine_training	 	key rule: shown by the port
+vehicleCameraLR	3	str_levelname_tatooine_training	mouseMoveX / mouseMoveX	mouse; prompt_fixes writes 'Mouse'
+weaponFire	3	global,str_levelname_tatooine_training	mouseButtonLeft	mouse; prompt_fixes writes 'Left Click'
+weaponZoom	3	global,str_levelname_tatooine_training	LCONTROL	key rule: shown by the port
+activate	2	str_levelname_tatooine_training	E	key rule: shown by the port
+fixedGunExit	2	global	E	key rule: shown by the port
+fixedGunFire	2	global,str_levelname_tatooine_training	mouseButtonLeft	mouse; prompt_fixes writes 'Left Click'
+jump	2	global,str_levelname_tatooine_training	 	key rule: shown by the port
+respawnPlayer	2	global	  / mouseButtonLeft	key rule: shown by the port
+secondarySwap	2	global,str_levelname_tatooine_training	2	key rule: shown by the port
+toggleFlyMode	2	global		no mapper rule anywhere (markup such as [sfx], or an unknown action)
+vehicleShoot	2	global,str_levelname_tatooine_training	mouseButtonLeft / mouseButtonLeft	mouse; prompt_fixes writes 'Left Click'
+vehicleShootSec	2	global,str_levelname_tatooine_training	mouseButtonRight / mouseButtonRight	mouse; prompt_fixes writes 'Right Click'
+vehicleTarget	2	global,str_levelname_tatooine_training	LCONTROL	key rule: shown by the port
+weaponMelee	2	global,str_levelname_tatooine_training		no PC rule (console-only action): expected blank
+CHEERING	1	str_levelname_endor		no mapper rule anywhere (markup such as [sfx], or an unknown action)
+Laughs	1	str_levelname_dathomir		no mapper rule anywhere (markup such as [sfx], or an unknown action)
+agitated	1	global		no mapper rule anywhere (markup such as [sfx], or an unknown action)
+blockMeleeWeapon	1	str_levelname_tatooine_training	Q	key rule: shown by the port
+cancelAutoLand	1	global	E	key rule: shown by the port
+determined	1	global		no mapper rule anywhere (markup such as [sfx], or an unknown action)
+doubleJump	1	str_levelname_tatooine_training	 	key rule: shown by the port
+evasiveUD	1	str_levelname_tatooine_training		no PC rule (console-only action): expected blank
+fixedGunDetonate	1	global	mouseButtonRight	mouse; prompt_fixes writes 'Right Click'
+fixedGunLookLeftRight	1	str_levelname_tatooine_training	mouseMoveX	mouse; prompt_fixes writes 'Mouse'
+fixedGunZoomInOut	1	str_levelname_tatooine_training		no PC rule (console-only action): expected blank
+goProne	1	str_levelname_tatooine_training	X	key rule: shown by the port
+holocronSwitcherOn	1	global		no PC rule (console-only action): expected blank
+inVehicle	1	global		no mapper rule anywhere (markup such as [sfx], or an unknown action)
+ionCannonBack	1	global	X	key rule: shown by the port
+ionCannonExit	1	global		no PC rule (console-only action): expected blank
+lightsaberIgnite	1	global		no PC rule (console-only action): expected blank
+lookUD	1	str_levelname_tatooine_training	mouseMoveY	mouse; prompt_fixes writes 'Mouse'
+moveLR	1	str_levelname_tatooine_training		no PC rule (console-only action): expected blank
+playerSprintToggle	1	str_levelname_tatooine_training		no PC rule (console-only action): expected blank
+primaryFire	1	str_levelname_tatooine_training		no mapper rule anywhere (markup such as [sfx], or an unknown action)
+sarcastically	1	global		no mapper rule anywhere (markup such as [sfx], or an unknown action)
+stand2	1	str_levelname_tatooine_training	X	key rule: shown by the port
+vehicleCameraLookBackwards	1	str_levelname_tatooine_training		no mapper rule anywhere (markup such as [sfx], or an unknown action)
+weaponReload	1	str_levelname_tatooine_training	E	key rule: shown by the port
+weaponSwapCarried	1	str_levelname_tatooine_training	1	key rule: shown by the port
+weaponZoomLevel	1	str_levelname_tatooine_training	Z	key rule: shown by the port

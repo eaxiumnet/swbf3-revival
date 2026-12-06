@@ -1,0 +1,3 @@
+image_base 0x140000000
+symbol_table va 0x1451bdcb0 rva 0x51bdcb0 records 29630 stride 24
+func_table   va 0x1453595e0 rva 0x53595e0 entries 31126 stride 16 end_rva 0x53d2f40 distinct_host 27662

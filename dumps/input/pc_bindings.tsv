@@ -1,0 +1,75 @@
+rule	base_action	kind	binding	condition	filter	prompt_shows_key
+aimReticuleX	aimReticuleX	source	mouseMoveX			no
+aimReticuleY	aimReticuleY	source	mouseMoveY			no
+pauseMenu	pauseMenu	key	ESCAPE		kControlMapperFilter_newPress	yes
+skipCutscene	skipCutscene	key	 	inCutscene	kControlMapperFilter_jabRelease	yes
+miscMenu	miscMenu	key	TAB		kControlMapperFilter_jabRelease	yes
+passengerExit	passengerExit	key	E	passenger	kControlMapperFilter_newPress	yes
+passengerBail	passengerBail	key	 	passenger	kControlMapperFilter_holdForTime 1.0	yes
+fixedGunFire	fixedGunFire	source	mouseButtonLeft	onFixedGun		no
+fixedGunExit	fixedGunExit	key	E	onFixedGun	kControlMapperFilter_newPress	yes
+fixedGunLookLeftRight	fixedGunLookLeftRight	source	mouseMoveX	onFixedGun		no
+fixedGunLookUpDown	fixedGunLookUpDown	source	mouseMoveY	onFixedGun	kControlMapperFilter_flipIfFlagSet kProfileFlag_invertLook	no
+fixedGunDetonate	fixedGunDetonate	source	mouseButtonRight	onFixedGun		no
+vehicleAccelerate-2	vehicleAccelerate	key	W	hovering		yes
+vehicleBrake-2	vehicleBrake	key	S	hovering		yes
+vehicleShoot-2	vehicleShoot	source	mouseButtonLeft	hovering		no
+vehicleShootSec-2	vehicleShootSec	source	mouseButtonRight	hovering		no
+vehicleCameraLR-2	vehicleCameraLR	source	mouseMoveX	hovering		no
+vehicleCameraUD-2	vehicleCameraUD	source	mouseMoveY	hovering		no
+vehicleSteerUD-2	vehicleSteerUD	?		hovering		no
+vehicleSteerLR-2	vehicleSteerLR	?		hovering		no
+vehicleExit-2	vehicleExit	key	E	hovering	kControlMapperFilter_newPress	yes
+vehicleBrake	vehicleBrake	key	S	vehflying		yes
+vehicleShoot	vehicleShoot	source	mouseButtonLeft	vehflying		no
+vehicleShootSec	vehicleShootSec	source	mouseButtonRight	vehflying		no
+vehicleCameraLR	vehicleCameraLR	source	mouseMoveX	vehflying		no
+vehicleCameraUD	vehicleCameraUD	source	mouseMoveY	vehflying		no
+vehicleSteerLR	vehicleSteerLR	?		vehflying		no
+vehicleSteerUD	vehicleSteerUD	?		vehflying		no
+cancelAutoLand	cancelAutoLand	key	E	autoLanding	kControlMapperFilter_newPress	yes
+vehicleAutoLand	vehicleAutoLand	key	E	autoLandPrompt	kControlMapperFilter_newPress	yes
+vehicleLand	vehicleLand	key	E	vehflying	kControlMapperFilter_newPress	yes
+vehicleExit	vehicleExit	key	E	vehflying	kControlMapperFilter_newPress	yes
+switchSeats	switchSeats	key	1	inVehicle	kControlMapperFilter_newPress	yes
+switchSeats-2	switchSeats	key	2	inVehicle	kControlMapperFilter_newPress	yes
+vehicleTarget	vehicleTarget	key	LCONTROL	vehflying		yes
+vehicleBail	vehicleBail	key	 	vehflying	kControlMapperFilter_holdForTime 1.0	yes
+moveFB	moveFB	?				no
+moveLR	moveLR	?				no
+lookLR	lookLR	source	mouseMoveX			no
+lookUD	lookUD	source	mouseMoveY		kControlMapperFilter_flipIfFlagSet kProfileFlag_invertLook	no
+jump	jump	key	 		kControlMapperFilter_newPress	yes
+doubleJump	doubleJump	key	 	jumping	kControlMapperFilter_newPress	yes
+stand	stand	key	X			yes
+getLower	getLower	key	X	standing	kControlMapperFilter_jabRelease	yes
+goProne	goProne	key	X		kControlMapperFilter_holdForTime 1.0	yes
+stand2	stand2	key	X	crawling	kControlMapperFilter_jabRelease	yes
+getHigher-2	getHigher	key	X	crouching	kControlMapperFilter_jabRelease	yes
+combatBlock	combatBlock	key	C	jedi		yes
+toggleFirstThirdPerson	toggleFirstThirdPerson	key	V		kControlMapperFilter_newPress	yes
+flyMoveUp	flyMoveUp	key	PAGEUP	flying		yes
+flyMoveDown	flyMoveDown	key	PAGEDOWN	flying		yes
+playerSprintHold	playerSprintHold	key	LSHIFT	onfoot	kControlMapperFilter_holdForTime 0.0	yes
+playerSprint	playerSprint	key	LSHIFT	onfoot	kControlMapperFilter_newPress	yes
+activate	activate	key	E	nearActivateProp	kControlMapperFilter_newPress	yes
+weaponReload	weaponReload	key	E		kControlMapperFilter_newPress	yes
+blockMeleeWeapon	blockMeleeWeapon	key	Q	usingMeleeWeapon		yes
+weaponSwapCarried	weaponSwapCarried	key	1		kControlMapperFilter_newPress	yes
+secondarySwap	secondarySwap	key	2		kControlMapperFilter_newPress	yes
+weaponSelectGrenades	weaponSelectGrenades	key	3		kControlMapperFilter_newPress	yes
+weaponSelectNecGrenade	weaponSelectNecGrenade	key	4		kControlMapperFilter_newPress	yes
+weaponZoom	weaponZoom	key	LCONTROL			yes
+weaponZoomLevel	weaponZoomLevel	key	Z	onfoot	kControlMapperFilter_newPress	yes
+saberLockMash	saberLockMash	source	mouseButtonLeft	saberLock	kControlMapperFilter_newPress	no
+fireMeleeWeapon	fireMeleeWeapon	source	mouseButtonLeft	usingMeleeWeapon	kControlMapperFilter_newPress	no
+chargeMeleeWeapon	chargeMeleeWeapon	source	mouseButtonLeft	usingMeleeWeapon		no
+weaponFire	weaponFire	source	mouseButtonLeft			no
+cloakToggle	cloakToggle	source	mouseButtonRight	cloak	kControlMapperFilter_newPress	no
+secondaryFire	secondaryFire	source	mouseButtonRight			no
+acceptOptionToPlayAsHero	acceptOptionToPlayAsHero	key	F1	playAsHeroPrompt		yes
+declineOptionToPlayAsHero	declineOptionToPlayAsHero	key	F2	playAsHeroPrompt		yes
+respawnPlayerMoveLeftStickX	respawnPlayerMoveLeftStickX	source	mouseMoveX	playerdead		no
+respawnPlayer	respawnPlayer	key	 	playerdead	kControlMapperFilter_jabRelease	yes
+respawnPlayer-2	respawnPlayer	source	mouseButtonLeft	playerdead	kControlMapperFilter_jabRelease	no
+ionCannonBack	ionCannonBack	key	X	aimingIonCannon	kControlMapperFilter_jabRelease	yes

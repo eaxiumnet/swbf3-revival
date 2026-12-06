@@ -26,7 +26,7 @@ Research notes cite addresses in these binaries:
 - Xbox 360 comparisons use the 70217 build and a March 2008 alpha (`research/content_checklist_360_vs_wii.md`, `research/x360_fsys_pak.md`).
 - In-game facts come from the recomp's own `log.txt` lines, quoted as evidence, and from runs of `tools/autotest`.
 
-Decompiler output, symbol dumps, game files and binaries are **not** published here. Every mod is rebuilt by script from your own copy of the game; `scripts/check_tree.ps1` enforces this on commit.
+Structured tables (symbol maps, input bindings, prompt coverage, log catalogue) are published in [dumps/](dumps/README.md), each with its source and columns documented. Decompiler output, game files and binaries are **not** published. Every mod is rebuilt by script from your own copy of the game; `scripts/check_tree.ps1` enforces this on commit.
 
 ## This repo
 Research, tools and mods by the swbf3-revival contributors, with Claude (Anthropic) as a coding assistant.

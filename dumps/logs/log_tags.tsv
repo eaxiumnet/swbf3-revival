@@ -1,0 +1,179 @@
+subsystem	patch_id	lines	first_line
+ai		1087	[ai] bots' targeting range on foot: 100 m (the game file says 25)
+ai	cv1	13	[ai] (cv1) a bot in cover with nothing to do there for 10 s gives it up: peeking out with no action it can play ("Cover - No suitable action"), or waiting with no target in a cover with no time limit of its own (settings.ini ai_cover_stall; the game: it stayed there for good)
+ai	fly2	11	[ai] (fly2) AI pilots: 2 may attack one ship at once (the Wii's data: 1, the Xbox's 9); one kept waiting on a ship it may not attack chooses again after 6 s (settings.ini ai_pilot_attackers, ai_pilot_drop_target)
+ai	hl1	4	[ai] (hl1) a heal that gets nowhere is given up, the heal state's own failed way: 10 s going without getting nearer its target, 8 s using the weapon without the target's health rising, or 6 s throwing; that bot passes the target over for 60 s (settings.ini ai_heal_stall; the game: it stayed)
+ai	is1	4	[ai] (is1) a bot's first spawn of a match: at one of the level's first-spawn points only when it is by a post its side holds (nearest to it, within settings.ini ai_first_spawn_range m), else at its side's post as every later spawn (0: the game's)
+ai	nl1	2	[ai] (nl1) a bot whose trip to its objective or target ends as soon as it starts, 6 times in 1.5 s, is given something that works instead: within reach of its objective it walks there itself, with no way there it chooses again (that objective passed over for 30 s), near an enemy it can't see its tri
+ai	np1	30	[ai] (np1) bots on foot choose the nearest objective on the ground that still wants bots of their side (the plan's numbers; the game: the most wanted anywhere on the ground, 1 less for every 40 m with ship62)
+ai	pb1	39	[ai] (pb1) a bot pulling back in a fight (the track target state's "Pull back", which has no end of its own) chooses again after 3 s, or once its move there is done or failed, and with its target in sight within 10 m stands and shoots after 1 s (settings.ini ai_pull_back_time; the game: it stayed th
+ai	pi1	22	[ai] (pi1) an AI pilot in space with nothing to fight for 10 s takes the enemy frigate's turrets as targets within 3000 m, and keeps that range while it goes for one (settings.ini ai_pilot_idle_turrets; the game: within ai_pilot_turrets' range only)
+ai	pm1	5	[ai] (pm1) AI pilots with an enemy on their tail break away (a barrel roll or a hard turn, the game's own evasions), at most once in 10 s, 50 m or more over the ground's posts (settings.ini ai_pilot_breaks, ai_pilot_break_every, ai_pilot_break_floor; the game: they evade only missiles)
+ai	rg1	1	[ai] (rg1) 60% of the bots' drives in tanks and speeders take another road to their post where the map has one, as SWBF2's planning graph spread its vehicles (settings.ini ai_roads, ai_road_share; the game: every driver the same road)
+ai	tm1	10	[ai] (tm1) a turret a bot couldn't get to is passed over by every bot for 60 s (longer each time again), and one a bot died at with no attacker for the rest of the match (settings.ini ai_turret_memory, ai_turret_memory_time; the game: the next bot walked to it, or died there, again)
+ai	tr1	3	[ai] (tr1) AI transports carrying 1 or more passengers land them at the nearest post their side doesn't hold, within 1500 m (the game: they never land of themselves, and their passengers ride round) (settings.ini ai_transport_drops, ai_transport_drop_min, ai_transport_drop_range)
+ai	ts1	24	[ai] (ts1) a bot "Throwing grenade" for 6 s whose throw hasn't ended goes back to choosing what to do, the game's way out once a throw ends (settings.ini ai_throw_stall; the game: it stood there until the throw ended)
+ai	vc1	8	[ai] (vc1) one bot walks to a vehicle: a friend choosing one passes over a vehicle another bot as near is walking to, and a walker gives it up to one 3 m nearer (settings.ini ai_vehicle_claims; the game: every bot near walked to the same vehicle)
+ai	vg1	15	[ai] (vg1) a bot fighting an enemy in a land vehicle 8-30 m away throws its grenades at it, at most once in 4 s (settings.ini ai_vehicle_grenades, ai_vehicle_grenade_range, ai_vehicle_grenade_every; the game: once in 10-15 s, the same as at a crowd of soldiers; heavies keep to their rockets)
+ai	wg1	24	[ai] (wg1) AI pilots following a squadron leader keep 40 m or more over the map's ground posts: no slot under that, and no locking on to a leader under it + 30 m (settings.ini ai_wing_floor; the game: they follow him down)
+ai	wr1	2	[ai] (wr1) a bot whose walk to its objective has stopped short (its move failed) sets out again after 1 s, then 2, 4 and 8 s (settings.ini ai_walk_restart; the game: it stood there until something else happened)
+ai	xc1	8	[ai] (xc1) bots fighting from tanks, speeders and speeder bikes drive for a spot 10-20 m off their target on each axis, a new one each time they get there, as the Xbox 360's drivers do (SetupDestinationForCombat), and stay in (settings.ini ai_drive_combat; the game: they drive at it, stop 15 m short
+ai	xd1	3	[ai] (xd1) tanks, speeders and speeder bikes driven by bots get themselves unstuck, as the Xbox 360's drivers do: under 0.6 m/s for 2 s with the heading turned less than 20 degrees, they are steered for a point 8 m back and 8 m to one side for up to 3 s, then drive on; 4 tries, then left to the game
+ai	xe1	31	[ai] (xe1) bots under fire are suppressed: enemy fire at them and hits fill a fear meter (0.25 a second of close fire, 0.35 a hit, calming 0.3 a second); from 1 until below 0.4 they keep their distance and keep moving (the fear meter both builds name, never filled in either) (settings.ini ai_fear)
+ai	xf1	26	[ai] (xf1) a bot on foot pulls the trigger only with its target in front of it (within 90 degrees of where it faces), as the Xbox 360's bots do (k_ai_bullet_noFireDot; the game: whichever way it faces) (settings.ini ai_fire_aimed)
+ai	xh1	24	[ai] (xh1) 15% of the bots walking to a post they attack hunt an enemy instead, the human player most of the time (k_ai_player_bias_bf), as the Xbox 360's "fighters" did (settings.ini ai_hunters; the Xbox: 40%; the game: none)
+ai	xl1	27	[ai] (xl1) AI pilots that spawned in space are called down to land near the player, one every 10 s (transports 5.0 s), as the Xbox 360's are (k_ai_bf_fly_randomLandInterval; the game: never) (settings.ini ai_random_landings, ai_random_landing_interval)
+ai	xn1	43	[ai] (xn1) a bot on foot that gets nowhere for about 2 s backs off the way it came and tries again (the Wii's no-progress check with numbers of our own: 1 s, 0.3 m, 35 degrees, 0.25, 2; the Xbox's CAINoProgressState; the game: neither) (settings.ini ai_stuck_backoff)
+ai	xo1	3	[ai] (xo1) bots on foot walk round ground vehicles in their way: the vehicle's own box grown by 0.8 m, the shorter way round, the other side after 8 s (the Xbox's navmesh obstacles, switched off there; the game: they walk into them) (settings.ini ai_obstacles)
+ai	xp1	3	[ai] (xp1) snipers in a fight take a snipe pad within 30 m of them that faces their target, for up to 45 s, as the Xbox 360's conquest sends them to one (settings.ini ai_snipe_pads, ai_snipe_pad_range, ai_snipe_pad_time; the game: a cover within 20 m, as any bot)
+ai	xs1	1	[ai] (xs1) hover tanks and speeder bikes driven by bots steer in proportion to how far off their point they are, as the Xbox 360's drivers do (SteerCore): 5 x the angle, full lock from 11.5 degrees off (settings.ini ai_drive_steer; the game: by the cosine, full lock only from 37 degrees off for a ho
+ai	xt1	3	[ai] (xt1) tanks, speeders and speeder bikes driven by bots slow down for corners and ease into the end of their path, as the Xbox 360's drivers do (GetThrottle): a turn takes off 0.5 x (1 - its cosine) of the top speed by the time they reach it (a 90 degree turn: half), the end of the path from the
+anim		8	[anim] assets/bf/embed_wi_v4/data/bf/buildfiles/resfiles/make_all_anims.war: (js1) the saber heroes' run strafe left / right and run back move them as their other run clips do (k_anim_propAnimDrivesPhysics, as the Xbox 360's Jedi clips): 3 done; settings.ini jedi_strafe_fix
+anim	js2	10	[anim] (js2) movement blends (the 2D clip layouts, as the saber heroes' strafes): a broken triangle layout is built again (the left strafe's); settings.ini strafe_blend_fix
+anims		4	[anims] the converted maps' moving objects (map_anims): on; 35 objects, 407 texture levels: bf2_dea1 (3), bf2_mus1 (12), bf2_nab2 (3), bf2_tan1 (8), bf2_uta1 (9)
+arena		4	[arena] Jedi Arena: on (the Death Star's game types in Instant Action) (settings.ini jedi_arena)
+art		4	[art] lights warning 1 ("[ART] No lights setup"): its box (top right) not drawn
+audio		71	[audio] sound output started (32 kHz stereo; this thread at time-critical priority; the cushion 100 ms (sound_buffer_min), growing to at most 250 ms while the game holds the sound up: settings.ini sound_buffer_max; catching up at once after a hold-up: on, sound_catch_up)
+audio	sd1	9	[audio] (sd1) the sound card: 4 blocks of 10 ms, looked at every 5 ms, 2 more (at most 12) if it runs out 3 times within a second (settings.ini sound_feed)
+audio	snd3	4	[audio] (snd3) the sound goes to "Headphones (HyperX Cloud III Wi" (Windows' default playback device; sound outputs Windows lists: 3)
+ax		4	[ax] first command list: 128 words at 80A54CA0
+bars		44	[bars] misctex/gui/interface/draw_bar_thin.wit (2 x 16): planes laid out in GX's 8x8 tiles (96 -> 160 bytes): the alpha plane is its own again
+boot		20	[boot] ship collision sparks: sparks_100 (the Wii's particles have no ship_sparks; settings.ini ship_sparks)
+camp		6	[camp] STORY CAMPAIGN: page opened (checkpoint saved: no)
+chrsel		48	[chrsel] unit hologram: view rectangle x 0.000-1.000, y 0.000-1.000 -> x 0.103-0.877, y 0.047-0.821
+cockpit		2	[cockpit] vehicle cockpit view on: V / the camera button in a ship with a cockpit (settings.ini vehicle_cockpit)
+cockpits		80	[cockpits] assets/bf/ob_wi_v194/vehicles/animated/imp/imp_shuttle/ob.war: the Xbox 360's cockpit added (imp_shuttle; 17068 -> 18320 bytes, stream 5D15E4C1)
+cockpits	xr13	8	[cockpits] (xr13) the Xbox 360's cockpits in ten ship models: on (settings.ini xbox_cockpits)
+compass		9	[compass] the HUD compass made (k_player_enableCompass was off); shown while flying a starship
+cp	cpc1	8	[cp] (cpc1) a command post's first side (Republic / Rebels) with more there than the second: takes it, as the second side does (settings.ini cp_fair_contest = 0: contested, the game's rule)
+cpu	cpu1	8	[cpu] (cpu1) this PC: 16 CPU threads (8 cores), 31830 MB of memory
+cpvoice		61	[cpvoice] the officers' command post lines: assets/bf/embed_wi_v4/data/bf/sound/database/sound.war: 73 file names of the Rebel officer's unrecorded sounds made the clone, droid and Imperial officers' takes (settings.ini command_post_officer_voices = 1)
+ctrl		12	[ctrl] the Control Layout page: on (settings.ini controller_layout_page = 0 turns it off)
+dd		22	[dd] assets/bf/embed_wi_v4/data/bf/menus/menus_common.war: VIDEO SETUP's DRAW DISTANCE row (the PC's TEXTURE toggle, at y 52): FURTHEST / FAR / NORMAL (WII)
+decomp		4	[decomp] decompiled functions on
+di		316	[di] partition read 81290000 + 20 -> 80AEE620
+di	ld1	26	[di] (ld1) the game's disc reads on a thread of their own (settings.ini disc_async = 0: on the game thread, as before)
+diff		12	[diff] one difficulty for every menu (ds1, findings/120): a choice in Game Options or Match Settings is the other's too, and Game Options opens on the one in use (settings.ini difficulty_sync = 0: the menus as the game has them)
+disc		32	[disc] assets/bf/nav_wi_v7/data/bf/csgdesc/deathstar/deathstar_jediarena_-_nav.war: served as deathstar_h_vs_v_-_nav.war (not on the disc)
+disc	fio1	8	[disc] (fio1) 1000 files opened so far, 0 closed again to make room (up to 2048 kept open)
+disc	ld1	8	[disc] (ld1) reading ahead: 2852 files the game read before (190 MB; file_order.txt), on 4 threads of their own
+draw	rq1	2	[draw] (rq1) parts of models in the draw list: 2067 of 4095 in a pass of the player's view (half or more; 11 min 03 s after the game started)
+dsp		804	[dsp] mail from CPU 80F3A001
+dx11		49	[dx11] 1105 compiled shaders in the cache
+dx11	gpu1	16	[dx11] (gpu1) the GPU's own memory: 24516 MB (and up to 15915 MB of the PC's)
+dx11	gpu3	4	[dx11] (gpu3) the fastest GPU Windows has: AMD Radeon RX 7900 XTX
+dx11	gt1	164	[dx11] (gt1) the graphics card's time a frame, by part, every 30 s (settings.ini gpu_timing = 0 turns it off)
+dx11	sc1	8	[dx11] (sc1) the cache's 1105 shaders made ahead on a helper thread (settings.ini shaders_ahead = 0 turns it off)
+dx11	vm1	4	[dx11] (vm1) video memory: the game uses 67 MB of the 23748 MB Windows gives it
+dx11	xr10	2	[dx11] (xr10) the pain motion blur (screen_360): ready
+dx11	xr11	1	[dx11] (xr11) rain and lightning (rain_360): ready
+dx11	xr2	2	[dx11] (xr2) the 360's low health / stamina effects (screen_360): ready
+dx11	xr6	2	[dx11] (xr6) the 360's HDR eye adaptation (hdr_adapt): ready
+engine		24	[engine] ship 80D90020: its nozzle discs (part 15, B_thruster) hidden (no pilot, thrusters off)
+engine	fx7	18	[engine] (fx7) ship 80D91580's flame over 3.0 s: 121 frames a second; its nozzle moved 21.6 m/s (its flight physics: 21.9 m/s), not at all in 0% of frames; carried along with the nozzle (200 made a second), 200 alive, the farthest on average 1.21 m behind the nozzle (at most 1.83; life now 0.162 s)
+engine	fx8	25	[engine] (fx8) ship 80D90E60 (not in the nozzle table), with a pilot 3 s: thrusters running (state 2; 6 THRUSTER points), its takeoff flag NOT set (ship +608 = 00000018), its anims yes; its flight physics: speed state 1, 13 m/s; running effects: 6 emitter(s), 0 of them this flame; idle effects: 0 em
+engine	fx9	21	[engine] (fx9) a ship's thrusters run as soon as it flies (6 m/s), not only once its takeoff is done (TickThruster 0x801E1640; settings.ini ship_thrusters_when_flying): on
+es		8	[es] ioctlv 1B (1 in, 1 out) -> 0
+exit		1	[exit] the exit handlers ran: the program ends here
+exit	exit2	1	[exit] (exit2) the game quit (engineRequestExit's exit(0)): the program ends, as when the window is closed
+file		12581	[file] assets/bf/ob_wii.pak
+files		4	[files] file path table: 60000 entries (the Wii's 10000; settings.ini file_paths)
+fix		34	[fix] parts.dat free space (model unloaded): 13 ranges (1397 KB, some counted twice or still used by a part) -> 11 ranges (1199 KB)
+fp		23	[fp] first-person props for gun 80ED8830: weapon/rep/rep_dc15_blaster_firstperson, arms characters/cutscene_models/x2_firstpers
+freeze		4	[freeze] freeze reporter on: after 5 s with no frame, log.txt gets where the game thread is (settings.ini freeze_watch = 0 turns it off)
+fs		9	[fs] create file /tmp/parts.dat
+fw		4	[fw] frame_watch (in the game): off (settings.ini frame_watch = 0)
+game		1036	[game] << RVL_SDK - EXI  release build: Aug  8 2007 01:59:22 (0x4199_60831) >>
+gl		40	[gl] 2 monitors: two-monitor split can be used
+gpu		4875	[gpu] GX on a thread of its own (settings.ini gpu_thread = 1): the game thread hands the commands over (a 64 MB ring) and may be 1 frame ahead of it; the game's stores to the GPU pipe append the commands' bytes themselves (settings.ini gx_pipe = 0: each through a call)
+grenade		12	[grenade] a thrown thermal detonator's blink: its light (aw_bombblink01) at 434.11 7.75 -267.11, effect 4640C080 (settings.ini grenade_glow)
+guard		3	[guard] laat_text_guard: on
+guard	tg1	1	[guard] (tg1) the training: the player's gun answered "not active" while the level has his rifle lowered (after a reload from the training's checkpoint he comes back with his gun on, and the level's first step, which turns it off, isn't run again; so he could fire from the hip) (1 so far; settings.i
+gx		31347	[gx] per second: 0 GPU draw calls after batching, 0 KB recorded into display lists, 0 texture uploads (0 KB)
+gx	hd2	2463	[gx] (hd2) HD textures, normal maps and specular maps read on a loader thread of their own: a frame waits at most 2 ms for them (settings.ini hd_wait_ms), then draws the game's own picture until the HD one is ready (settings.ini hd_load_thread = 0: read on the GPU thread, as before)
+gx	sp1	4	[gx] (sp1) the GPU fence's 1,024 zero words written to the pipe in one go (settings.ini fence_fill = 0: one by one)
+gx	vx2	9	[gx] (vx2) the vertex threads transform eight vertices at a time (AVX2), checked against one at a time now and then (settings.ini vertex_simd)
+hangars		51	[hangars] landing pad list: 40 -> 128 pads (the hangars' own take-off pads; 4 bytes each; settings.ini landing_pad_list, 0 = the game's)
+hero		18	[hero] a human player's hero (80E5C020, player 0, on this PC) has the soldier's camera and controls, not the Wii's follow camera (settings.ini hero_soldier_camera)
+heroes	hr1	54	[heroes] (hr1) each hero place (two ground heroes, the hero ship) waits Match Settings' TIME BETWEEN on its own after its hero or offer is over; settings.ini hero_cooldown_each = 0: the game's (the next three once all three are over)
+heroprobe	hp1	4	[heroprobe] (hp1) on: the player's lightsaber hero is looked at 20 times a second while he moves, read only (settings.ini hero_probe = 0 turns it off)
+hfog		6	[hfog] the old builds' blue fog inside the capital ships (findings/77): hangar_fog 1; colour 0.16 0.28 0.44, clear to 15 m, half of it at 90 m, most 0.92 (settings.ini hangar_fog_colour, _start, _distance, _strength)
+holo		149	[holo] prop made: atst01, onHoloTable 1 (the front end 80D54020; render 80D600B0, its owner 80D06720 the prop, render object 951E68F0, instance 80B7B0C8)
+hud		69	[hud] a hint not shown (bit 20000; settings.ini hints = 1 shows them)
+hud	pt1	1	[hud] (pt1) an information message (a help pop-up) wrapped in its panel, not squashed onto one line by the squash-to-fit left from the text drawn before it (settings.ini help_text_wrap = 0: as the game had it)
+ia		34	[ia] Instant Action: 16 maps listed, planets moved out of view
+icons		4	[icons] split screen: each player's own button pictures (player 2's from his controller; the menus player 1's)
+input		542	[input] game polls key 2C (HID 36)
+ios		154	[ios] NAND folder: C:\Games\SWBF3_0112\Saves
+irq		484	[irq] a second (over the last 10 s): 2638 interrupts, 17.2 ms in them: alarms 454 (6.2 us), audio DMA 618 (15.3 us), DSP 652 (1.6 us), VI 169 (6.7 us), PE token 188 (7.4 us), IPC 559 (2.5 us); the alarms' handlers: 8048E610 154 8046936C 68 80463AC8 87 803F1C10 144; polls 5194, guest thread switches 
+islands		873	[islands] 600 steps: 0 on 4 threads (0.0 islands a step; islands taken by each thread 0% / 0% / 0% / 0%, the stepping one last), 600 as before (fewer islands than physics_islands_min 599); the islands' part 0.000 ms a step (the stepping thread's own share 0.000 ms); one thread at a time: Havok's mem
+islands	ph1	2	[islands] (ph1) on: Havok's islands integrated on 4 threads (3 of their own besides the one stepping; this PC has 16), when a step has 4 or more; their guest memory 9FA20000-9FD30000
+keybinds		21	[keybinds] menus_common.war: Controls > KEYBOARD CONFIG / CONTROLLER CONFIG on
+level	pco1	356	[level] (pco1) the levels' objects made for the PC / Xbox 360 / PS3 only (Hoth's two more snowspeeders, Endor's fleet, ...): on (settings.ini pc_level_objects = 0: the Wii's levels)
+limits		353	[limits] particle effects alive at once: 150 -> 1000 (settings.ini limit_effects, 0 = the game's)
+look		195	[look] map lighting: map_fog 1 (the maps' own fog, as their designers set it), map_sun 1 (each map's own sun), map_glow 1 (the Xbox's glow, strength 1.00)
+look	xr10	2	[look] (xr10) the pain motion blur: first shown (pain 0.99: the last frame's weight 0.39)
+look	xr11	5	[look] (xr11) rain (xbox_rain): on, how many drops (xbox_rain_strength) 1.00, on (xbox_rain_maps) kashyyyk dathomir; lightning (xbox_lightning): on, how bright (xbox_lightning_strength) 1.00, on (xbox_lightning_maps) kashyyyk dathomir
+look	xr2	6	[look] (xr2) the 360's screen effects: low health and hurt (screen_360_health) on; low stamina's pulse (screen_360_stamina) on; (xr7) the Force stun's double vision, blur and bloom (screen_360_stun) on; (xr10) the pain motion blur and the death blackout's blur (screen_360_pain) on
+look	xr6	16	[look] (xr6) the 360's HDR eye adaptation (settings.ini map_hdr): on (strength 1.00, speed 1.00, at most x 1.60)
+look	xr8	4	[look] (xr8) the Xbox's weather particles, Dathomir's sand in the air (xbox_weather): on; how many grains (xbox_weather_strength) 1.00
+look	xr9	4	[look] (xr9) the Xbox's clouds you fly through (xbox_clouds): on; their density (xbox_clouds_density) 1.00
+maps		18	[maps] coruscant: the Debris post in conquest, on top of the west block, across the footbridge from the ramp (DebrisCP at 176.2 21.1 124.0, 8 spawn points, its camera; 399056 -> 403052 bytes; settings.ini coruscant_debris_post, 0 = none)
+mapveh		27	[mapveh] vehicles whose template borrows another's picture: their own (the Republic IFT: rep_ift_icon) (settings.ini vehicle_own_pictures)
+mapwatch		3	[mapwatch] minimap watcher on (settings.ini minimap_watch; in a match F8, or F12's screenshot, writes a snapshot here)
+menu		256	[menu] assets/bf/aaa/data/bf/templates.war: (ml1) TRAINING's rows: the title higher and 0.9, the description higher with room for 3 lines: 5 done; GALACTIC CONQUEST's RESUME CURRENT CONQUEST on one line (w 0.5 -> 0.76 of the row): 1 done (settings.ini menu_layout_fixes)
+menu	gcc1	7	[menu] (gcc1) Galactic Conquest's STATISTICS page: CONTINUE added (A, Enter, Space or a click on it: on, as BACK); settings.ini gc_continue
+minimap		100	[minimap] level setup: no minimapsets: this level's Instant Action pictures instead
+mmio		1737	[mmio] write16 CC00401C (MI) = 00000000
+mp		1	[mp] score table 80EC20C0: the left half's clip popped before the right half's header (depth 4 -> 3)
+nand		1790	[nand] read SYSCONF at 0 + 16384 -> 80A67860
+net		16	[net] packet data heap: 131072 bytes (the game asked for 8192)
+pad		12	[pad] XInput: xinput1_4.dll
+parts		8	[parts] stream pool 64 MB at 91062900 (the Wii's 4 MB; settings.ini parts_memory)
+patch		493	[patch] assets/bf/aaa/data/bf/templates.war: the thermal detonator's trail trail_debug -> trail_therm (the Xbox 360's; 1)
+pcact		6	[pcact] a soldier's melee (key 14: keybinds.cpp's Melee, Q unless rebound)
+pcact	ev1	4	[pcact] (ev1) a starfighter's evasive roll (key E2: keybinds.cpp's Evasive Roll, Left Alt unless rebound; the roll's direction is the steering's)
+phys		313	[phys] a body wedged in a mesh (over 96 collision runs a step, 20 steps in a row) is held to 32 runs a step (settings.ini phys_stuck_cap; 96 = as before)
+phys	pc4	2	[phys] (pc4) a body over 256 collision runs a step 3 times without a calm step between is held too (settings.ini phys_burst_hold = 0: only 20 steps in a row over 96)
+physthread		1603	[physthread] on: the Havok step runs on a thread of its own (guest stack 9FD30000-9FDB0000); it starts when the camera's room has been found, or when the models are posed where nothing asks (settings.ini physics_handover = 1)
+posing	po1	354	[posing] (po1) the models' bone matrices on 3 worker threads and the game's (settings.ini parallel_posing = 0: one at a time as before; posing_threads = N)
+radio		34	[radio] the commanders' radio lines the game's sound drops: played here (settings.ini radio_voice_fallback = 1, radio_voice_volume = 1.00)
+rockets		41	[rockets] a heavy bot with nobody to shoot takes its blaster, not its rocket (rk2: it walks with its blaster out, as SWBF2's heavies do; settings.ini ai_rocket_infantry = 1: the game's, the rocket)
+rockets	rk3	4	[rockets] (rk3) a bot's rocket does at most 1.20 to a soldier (the game's 2.60 killed any: a soldier has 1.6); heroes, vehicles and the players' rockets as the game has them (settings.ini ai_rocket_soldier_damage; 0 = the game's)
+saber	sw2	4	[saber] (sw2) a moving lightsaber's glow: each half on the side away from the other frame's blade (the Wii's put both between them: thin while moving); settings.ini saber_sweep_sides
+saber	xr4	13	[saber] (xr4) the 360's saber deflection, as it was meant to work: a Jedi deflects bolts without blocking, sends many back at the shooter, and heavy fire wears him down (a bolt back costs 0.22, a deflect 0.14, of a timer that refills 1 a second up to 1; settings.ini saber_deflect_360): on
+ship	xr1	11	[ship] (xr1) the 360's crash stop: a ship flying into something head on (within 18 degrees) or while braking stops and holds the brake 1.5 s, boost lets go (settings.ini ship_crash_stop): on
+shipfx		24	[shipfx] ship 80D90020: engine glow (part 16) off (no pilot, engine off)
+solc		96	[solc] in a match: our soldier 80F48020 (player 0, id ABCDABCD), network id 00000002
+sound		68	[sound] sound memory 32 MB (the Wii's 4; settings.ini sound_memory)
+sound	aw1	208	[sound] (aw1) watching the sound: the mix's clipping, streams that play old sound again, the level, clicks and cut-offs in what Windows gets; a line for each 10 s with something wrong, one a minute when all is well; the first problems recorded as sound_problem_1.wav (to _3) next to log.txt (sound_wa
+sound	lm1	65	[sound] (lm1) the final mix: turned down smoothly where it would go past full scale, and as mixed everywhere else (settings.ini sound_limiter)
+sound	mx1	1	[sound] (mx1) mixer hero_fight let go after 10 s on (its stop hadn't come): the sounds it held down come back (settings.ini mixer_max_s)
+sound	sm1	83	[sound] (sm1) the command lists mixed on a thread of their own (settings.ini sound_thread = 0: on the game thread, as before)
+sound	sn1	7	[sound] (sn1) a sound instance used again gave back the 3 setting nodes of its last use (the game never does: its 4096 ran out over a session, and every sound made after that lost its own volume, range, fades and mix; settings.ini sound_node_fix = 0: the game's)
+sound	sx1	4	[sound] (sx1) streamed sounds (dialogue, music, chatter): 24 slots at once (the Wii's 15; settings.ini sound_streams, 15: the Wii's)
+sound	vw1	79	[sound] (vw1) the last 60 s: the game's voices at most 40 at once, at most 5 of them playing, at most 0 streamed (dialogue, music, chatter: the game has 15 stream slots, and a line that finds none free isn't played; the same most minute after minute: all in use)
+spawnmap		39	[spawnmap] background: the map's picture (texture 84: the starfield) across the screen behind the hologram, rows 1.000-0.438, brightness 0.90
+spawnmap	cps2	10	[spawnmap] (cps2) the command post map on a Galactic Civil War match: the Rebel and Imperial frigates' holograms, not the Clone Wars ones (settings.ini spawnmap_gcw_ships = 1)
+spawnmap	sv1	3	[spawnmap] (sv1) transports on the command post map: their icons where they are, only while one can take you (settings.ini spawn_in_vehicles)
+speed		12	[speed] returning from interrupts and guest thread switches: a plain jump (settings.ini interrupt_unwind = 1: with Windows' stack unwind)
+splash		53	[splash] on (settings.ini splash_damage = 1): a character's blast line test starts 0.3 m above the blast first, none within 0.5 m; vehicle weapons' blasts reach soldiers x2.50, x2.00 as hard (splash_vehicle_reach, splash_vehicle_infantry)
+split		36	[split] split screen on: a second controller is Wii Remote 2 (with a Nunchuk) and player 2's
+squad	xr12	7	[squad] (xr12) the Xbox squad's lines (xbox_squad_chatter): on; sides (xbox_squad_sides) the Rebels, volume 1.00, chance when he appears 0.60, for a kill 0.40, at least 8.0 s apart
+standfirm	sf1	54	[standfirm] (sf1) 0 of 0 characters playing a scripted animation stand firm; 0 contacts with other characters held since the last line (settings.ini npc_stand_firm = 0: the game's own way)
+start		26	[start] the start screen's era: Galactic Civil War (picked as the program starts, at random)
+stm		4	[stm] ioctl 5001
+story		106	[story] cutscene cs00a: loading
+story	k5	29	[story] (k5) a rep_nogun.spawn4 has been walking for 20 s to where its script sent it (903.6 -1003.8 -189.5): 13.4 m away, 13.4 m at the closest; its script waits for it to get there
+story	st1	2	[story] (st1) the campaign's objectives, long script waits and damaged props' health are logged ([story] lines; settings.ini story_trace = 0: off)
+teams		3	[teams] 2 PLAYERS SAME TEAM (Match Settings): on (the option starts DISABLED: 2 players on opposing teams)
+thread		4	[thread] start context 8090C770 at 803E16AC (stack 8090DA80)
+trail	tr1	65	[trail] (tr1) trail points done natively (GQR2 00040004; settings.ini trail_native = 0: the generated code, as before)
+unitholo		8	[unitholo] Select Character's unit hologram: its shake steps 30 times a second, as on the Wii, whatever the frame rate; it stays beside the unit cards whenever it is drawn (settings.ini unit_hologram_shake = 1: 1 the Wii's pace, 0 none, 2 a step every frame as before; unit_hologram_place = 1)
+vehicles		10	[vehicles] vehicle component pools: gunner seats 36, passenger seats 36, astromechs 30 -> 256 each (56/52/60 bytes each; settings.ini vehicle_component_pools, 0 = the game's)
+vs		4	[vs] assets/bf/embed_wi_v4/data/bf/menus/menus_common.war: VIDEO SETUP's HD TEXTURES (the PC's SHADOW toggle, at y 62) and SCREEN EFFECTS (RESOLUTION's, y 72) rows: OFF / ON
+water		4	[water] the water's reflections (map_water): on, strength 1.00, waves 1.00, 32 steps a ray; 95 water textures: bf1_kam1 (14), bf1_kas1 (14), bf1_kas2 (14), bf1_nab2 (14), bf1_yav1 (14), bf2_dea1 (14), bf2_fel1 (14), bf2_nab2 (14), bf2_tat3 (14)
+wpad		4	[wpad] WPADInit skipped: no Wii Remotes on PC
+xrsnd	xr5	4	[xrsnd] (xr5) the Xbox 360's sound lists (settings.ini xbox_sounds): assets/bf/embed_wi_v4/data/bf/sound/database/sound.war: ship_scrape, gungun_hit, wpn_hothdishlaser (+368 bytes; the files are on the disc already)
+xrveh		43	[xrveh] templates.war: the six vehicles' templates added (96 entries: MTT, snail tank, HTT, T5-B, B-wing, Sith speeder and the HTT's turret; 2502736 -> 2516864 bytes)
+xrveh	xr3	4	[xrveh] (xr3) the Xbox 360's six cut vehicles (MTT, snail tank, HTT, T5-B, B-wing, Sith speeder; settings.ini xbox_cut_vehicles): on

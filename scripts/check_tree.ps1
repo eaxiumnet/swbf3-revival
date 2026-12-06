@@ -6,7 +6,8 @@ $banned = '\.(war|wit|res|raw|dol|elf|xex|pdb|map|exe|dll|bin|x2t|rar|zip|7z|iso
 foreach ($f in git diff --cached --name-only --diff-filter=ACMR) {
     if ($f -match $banned) { $bad += "banned extension: $f"; continue }
     $size = (git cat-file -s ":$f")
-    if ([int64]$size -gt 1MB) { $bad += "over 1 MB ($size): $f" }
+    $limit = if ($f -like 'dumps/*') { 2MB } else { 1MB }  # documented tables in dumps/ may be larger
+    if ([int64]$size -gt $limit) { $bad += "over 1 MB ($size): $f" }
     $text = git show ":$f" | Out-String
     if ($text -match '(gh[opsu]_[A-Za-z0-9]{30,}|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY|xox[bap]-[0-9A-Za-z-]{10,})') { $bad += "possible secret: $f" }
 }
