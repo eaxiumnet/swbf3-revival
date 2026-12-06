@@ -67,3 +67,8 @@ Already known, not re-reported: xbenjames/SWBF3-PC. SWBF1/2 -> SWBF3 map convert
 5. Aluigi `swbf3.bms` PBCK spec + TS-ReSplit pad-path parser (MIT): base for a Python pak reader and the only lead toward nav/path data; OpenRadical docs as FRD-convention background for audio.
 
 Watch: luca-bv repo (symbols, jump tables, decomp) once its source is published.
+
+## Other recomps (added 2026-12-06)
+| name | URL | author | license | covers | how it helps us |
+|---|---|---|---|---|---|
+| swbes-recomp (SW Battlefront: Elite Squadron, PSP) | https://github.com/Revgith/swbes-recomp | Revgith; framework psprecomp by sp00nznet | game layer: no licence stated; psprecomp: MIT | Full open PC recomp: mouse/keyboard driving game actions, rebindable keys, dynamic keyboard/pad glyphs (incl. a mouse-scroll icon), `mods/` folders with disc-file and hash-named texture replacement plus a texture dump mode | Models for us: a per-mod folder + `mod.ini` loader, texture dump/replace by hash (vs our path-based Addon), real mouse glyphs instead of our text prompts, and psprecomp's ORACLE.md approach (diff the recomp against an interpreter/emulator trace, never link GPL code). Different console and engine: ideas only, no code reuse. |
