@@ -72,3 +72,13 @@ Watch: luca-bv repo (symbols, jump tables, decomp) once its source is published.
 | name | URL | author | license | covers | how it helps us |
 |---|---|---|---|---|---|
 | swbes-recomp (SW Battlefront: Elite Squadron, PSP) | https://github.com/Revgith/swbes-recomp | Revgith; framework psprecomp by sp00nznet | game layer: no licence stated; psprecomp: MIT | Full open PC recomp: mouse/keyboard driving game actions, rebindable keys, dynamic keyboard/pad glyphs (incl. a mouse-scroll icon), `mods/` folders with disc-file and hash-named texture replacement plus a texture dump mode | Models for us: a per-mod folder + `mod.ini` loader, texture dump/replace by hash (vs our path-based Addon), real mouse glyphs instead of our text prompts, and psprecomp's ORACLE.md approach (diff the recomp against an interpreter/emulator trace, never link GPL code). Different console and engine: ideas only, no code reuse. |
+
+## Added 2026-12-06 (from the project owner)
+| name | URL | author | license | covers | how it helps us |
+|---|---|---|---|---|---|
+| SWBF3-PC `packs` release | https://github.com/xbenjames/SWBF3-PC/releases/tag/packs | xbenjames | upstream's own distribution | 108 Addon-*/HD-* zips (per-asset sha256) that the v0.4.x updater installs | Official source for the port's Addon/HD content; link users here instead of rehosting |
+| FidelityFX SDK | https://github.com/GPUOpen-LibrariesAndSDKs/FidelityFX-SDK | AMD | MIT (FSR 4 signed DLLs: check terms per version) | FSR 1/2/3/4, CAS, frame generation | Upscalers for our own renderer (swbf3-recomp) |
+| XeSS SDK | https://github.com/intel/xess | Intel | Intel licence (binaries) | XeSS upscaling, XeSS-FG, XeLL | Later upscaler option; read the licence before shipping |
+| awesome-reverse-engineering | https://github.com/morluto/awesome-reverse-engineering | morluto | CC0-1.0 | curated RE tools list | Tool lookup before building our own |
+| decompdecomp | https://github.com/n-delic/decompdecomp | n-delic | AGPL-3.0 (the app; our output stays ours) | agents write C/C++ that the original compiler rebuilds byte-identically, function by function | Route to a *matching* source decomp of main.dol (needs the Wii CodeWarrior compiler setup); complements the recomp, which doesn't need matching |
+| xboxrecomp | https://github.com/sp00nznet/xboxrecomp | sp00nznet | MIT | original Xbox (x86) static recomp: pipeline parser → disasm → func_id → abi_analysis → recomp, kernel HLE, D3D8/NV2A translation | Not our CPU (SWBF3's Xbox build is 360/PPC), but the same author's psprecomp and this pipeline are a model for structure, docs and the oracle approach |
